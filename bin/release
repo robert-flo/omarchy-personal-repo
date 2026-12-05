@@ -130,8 +130,12 @@ for k in db files; do
   rm -f omarchy.$k; cp omarchy.$k.tar.zst omarchy.$k; cp omarchy.$k.tar.zst omarchy-personal.$k
   rm -f omarchy.$k.tar.zst.old
 done
+# No firmar la DB/files: con DatabaseOptional, un .db.sig presente OBLIGA a
+# verificarla. pacman sin root no puede abrir /etc/pacman.d/gnupg y entonces
+# toda la flota ve "GPGME error: Cannot open keyring" / DB invalid en
+# omarchy update (orphan-pkgs, -Si, etc.). Los .pkg.tar.zst sí se firman.
 if [[ $SIGN -eq 1 ]]; then
-  for f in omarchy.db omarchy.files omarchy-personal.db omarchy-personal.files; do sign --armor --output "$f.sig" "$f"; done
+  rm -f omarchy.db.sig omarchy.files.sig omarchy-personal.db.sig omarchy-personal.files.sig
 fi
 echo "==> construidos: ${BUILT[*]:-(ninguno)}"
 echo "==> refirmados: ${RESIGNED[*]:-(ninguno)}"
