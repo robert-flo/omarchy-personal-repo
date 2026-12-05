@@ -74,7 +74,17 @@ jobs:
           git config user.name "Roberto Flores"
           git config user.email "25asab015@ujmd.edu.sv"
           git add pkgbuilds/omarchy pkgbuilds/omarchy-settings
-          git status --porcelain --untracked-files=no | grep -v '^M  pkgbuilds/omarchy' && { echo "::error::cambios inesperados"; exit 1; }
+          # Admitir M/A/D bajo el par: un install= nuevo (p.ej. omarchy.install) llega como A.
+          unexpected="$(git diff --cached --name-only | grep -Ev '^pkgbuilds/omarchy(-settings)?/' || true)"
+          if [[ -n "$unexpected" ]]; then
+            echo "::error::cambios inesperados"
+            echo "$unexpected"
+            exit 1
+          fi
+          if [[ -z "$(git diff --cached --name-only)" ]]; then
+            echo "::error::pin no dejó cambios para commitear"
+            exit 1
+          fi
           rel="$(awk -F= '/^pkgrel=/{print $2}' pkgbuilds/omarchy/PKGBUILD)"
           git commit -m "chore(pin): omarchy ${{ steps.d.outputs.ver }}-$rel @ ${{ steps.d.outputs.head }}" \
             -m "Auto-pin (ADR-013 fase 1)." -m "agente: ceo · plataforma: Grok Bot"
