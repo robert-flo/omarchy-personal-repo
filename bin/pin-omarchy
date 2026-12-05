@@ -42,6 +42,9 @@ for p in omarchy omarchy-settings; do
   f="$ROOT/pkgbuilds/$p/PKGBUILD"
   curl -fsSL -o "$f" "${OMARCHY_PKGS_RAW_BASE%/}/$p/PKGBUILD"
   fetch_install_sidecar "$ROOT/pkgbuilds/$p" "${OMARCHY_PKGS_RAW_BASE%/}/$p"
+  if [[ $p == omarchy-settings ]]; then
+    patch_settings_sddm_gate "$f"
+  fi
   sed -i -E \
     -e "s#git\+https://github.com/[^/]+/omarchy(\.git)?#git+https://github.com/robert-flo/omarchy.git#" \
     -e "s/^_commit=.*/_commit='$commit'/" -e "s/^_tag=.*/_tag=''/" \
