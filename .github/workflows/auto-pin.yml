@@ -37,6 +37,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Regression — install sidecars
+        run: bash test/pin-omarchy-install-sidecar.sh
       - name: Fallo forzado (prueba)
         if: inputs.force_fail
         run: |
