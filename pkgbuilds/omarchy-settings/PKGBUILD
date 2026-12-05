@@ -13,7 +13,7 @@ pkgname='omarchy-settings'
 _tag=''
 _commit='54faf29a27466edc025a3cbf9e86704c2b25cecc'
 pkgver=4.6.0
-pkgrel=99
+pkgrel=100
 pkgdesc='Omarchy user defaults, /etc/skel content, fonts, plymouth theme, and support helpers'
 # Arch-specific because the shipped /etc tree is not the same on every
 # architecture for older sources: their zram and oomd drop-ins belong to the
@@ -509,7 +509,7 @@ EOF
   # SDDM theme/session assets, from sources before greetd and the Omarchy
   # login screen replaced SDDM. Static package-owned files; the installer only
   # wrote autologin.conf because that embeds the install user.
-  if [[ -d default/sddm ]]; then
+  if [[ -d default/sddm/omarchy ]]; then
     install -d -m 0755 "$pkgdir/usr/share/sddm/themes"
     cp -a default/sddm/omarchy "$pkgdir/usr/share/sddm/themes/"
     find "$pkgdir/usr/share/sddm/themes/omarchy" -type d -exec chmod 0755 {} +
