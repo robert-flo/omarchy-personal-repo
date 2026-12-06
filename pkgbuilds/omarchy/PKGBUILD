@@ -11,9 +11,9 @@
 #    omarchy-settings must always carry identical _tag/_commit/pkgver/sha256sums.
 pkgname='omarchy'
 _tag=''
-_commit='8d02e35b10327d7a2cb6569946a580bc784832f8'
+_commit='ba9083bc31d3e17954b87b93c1e617f4fdef0c68'
 pkgver=4.6.0
-pkgrel=105
+pkgrel=106
 pkgdesc='Beautiful, modern, and opinionated Arch Linux by DHH'
 # The payload is architecture-independent, but the dependency set is not: the
 # boot stack differs per architecture (see depends_x86_64 / depends_aarch64),
@@ -103,7 +103,7 @@ if [[ -n "${OMARCHY_SRC:-}" ]]; then
   sha256sums=()
 else
   source=("omarchy::git+https://github.com/robert-flo/omarchy.git#commit=${_commit}")
-  sha256sums=('6c4c6b951f4313394a79b4455c5a26ef14aa0401d9fdcd4da169e5454427ada5')
+  sha256sums=('f42880e59c46cfdc85b6de3e6ed4e8c900ac6d5cf0678b3bbc6134c9f666b0fd')
 fi
 
 prepare() {
