@@ -11,9 +11,9 @@
 #    omarchy-settings must always carry identical _tag/_commit/pkgver/sha256sums.
 pkgname='omarchy'
 _tag=''
-_commit='ba9083bc31d3e17954b87b93c1e617f4fdef0c68'
+_commit='7dc604c7483f9ce3481bebdd3d1c7575ecbf7b70'
 pkgver=4.6.0
-pkgrel=106
+pkgrel=107
 pkgdesc='Beautiful, modern, and opinionated Arch Linux by DHH'
 # The payload is architecture-independent, but the dependency set is not: the
 # boot stack differs per architecture (see depends_x86_64 / depends_aarch64),
@@ -103,7 +103,7 @@ if [[ -n "${OMARCHY_SRC:-}" ]]; then
   sha256sums=()
 else
   source=("omarchy::git+https://github.com/robert-flo/omarchy.git#commit=${_commit}")
-  sha256sums=('f42880e59c46cfdc85b6de3e6ed4e8c900ac6d5cf0678b3bbc6134c9f666b0fd')
+  sha256sums=('707d40dd8bb23ef23107b6421c0454d809ea3de4c54f5c5a8ea1b03d19c661fa')
 fi
 
 prepare() {
@@ -133,15 +133,19 @@ package() {
   fi
 
   # Sources with the Omarchy boot splash and login screen (default/splash) run
-  # greetd in place of SDDM, and the splash needs sway, seatd and Omarchy's
-  # wlroots0.20, and its holder inotify-tools and python. Conditional until no
-  # pinned source uses SDDM.
+  # greetd in place of SDDM, and the splash needs omarchy-splashd (or sway,
+  # seatd and Omarchy's wlroots0.20 on older sources), and its holder
+  # inotify-tools and python. Conditional until no pinned source uses SDDM.
   if [[ -d default/splash ]]; then
     local dep
     for dep in "${!depends[@]}"; do
       [[ ${depends[dep]} != sddm ]] || unset 'depends[dep]'
     done
-    depends+=('greetd' 'sway' 'seatd' 'wlroots0.20' 'inotify-tools' 'python')
+    if grep -qF /usr/lib/omarchy-splash/omarchy-splashd etc/initcpio/install/omarchy-splash 2>/dev/null; then
+      depends+=('greetd' 'omarchy-splashd>=0.1.2' 'inotify-tools' 'python')
+    else
+      depends+=('greetd' 'sway' 'seatd' 'wlroots0.20' 'inotify-tools' 'python')
+    fi
   fi
 
   # Runtime binaries — ship everything in bin/ except the debug helpers
