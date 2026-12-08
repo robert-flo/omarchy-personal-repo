@@ -11,9 +11,9 @@
 #    omarchy-settings must always carry identical _tag/_commit/pkgver/sha256sums.
 pkgname='omarchy-settings'
 _tag=''
-_commit='7dc604c7483f9ce3481bebdd3d1c7575ecbf7b70'
+_commit='cc6fc453c7ddc7bc291e2ee46a6ce04ab7806540'
 pkgver=4.6.0
-pkgrel=107
+pkgrel=108
 pkgdesc='Omarchy user defaults, /etc/skel content, fonts, plymouth theme, and support helpers'
 # Arch-specific because the shipped /etc tree is not the same on every
 # architecture for older sources: their zram and oomd drop-ins belong to the
@@ -133,7 +133,7 @@ if [[ -n "${OMARCHY_SRC:-}" ]]; then
   sha256sums=()
 else
   source=("omarchy::git+https://github.com/robert-flo/omarchy.git#commit=${_commit}")
-  sha256sums=('707d40dd8bb23ef23107b6421c0454d809ea3de4c54f5c5a8ea1b03d19c661fa')
+  sha256sums=('2dfeb8334cd8e5d7b3d68c27b72c04d25efae9440c2ea750859e67e9343a007c')
 fi
 
 prepare() {
