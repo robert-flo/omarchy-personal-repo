@@ -37,6 +37,7 @@ jobs:
             "ravn-trio-arch:main:ravn-trio"
             "ravn-webapps-arch:master:ravn-webapps"
             "ravn-home-niri-arch:main:ravn-home-niri"
+            "kaku-herdr-arch:main:kaku-herdr"
           )
 
           changed=false
