@@ -11,9 +11,9 @@
 #    omarchy-settings must always carry identical _tag/_commit/pkgver/sha256sums.
 pkgname='omarchy-settings'
 _tag=''
-_commit='0166c81b103fc51e3913988002c55a6219101de9'
+_commit='d5ab31c8ad4f4f140e4fec756cb35b98affeb485'
 pkgver=4.6.1
-pkgrel=102
+pkgrel=103
 pkgdesc='Omarchy user defaults, /etc/skel content, fonts, plymouth theme, and support helpers'
 # Arch-specific because the shipped /etc tree is not the same on every
 # architecture for older sources: their zram and oomd drop-ins belong to the
@@ -133,7 +133,7 @@ if [[ -n "${OMARCHY_SRC:-}" ]]; then
   sha256sums=()
 else
   source=("omarchy::git+https://github.com/robert-flo/omarchy.git#commit=${_commit}")
-  sha256sums=('e7056ec9714f4ef35a68c9bb8cd0362af56fe7aefa62cb951987e00dee14c736')
+  sha256sums=('da96599d05a3a346f08b429699e91579c9bd9fb53f49a5d7dc160300a18bf366')
 fi
 
 prepare() {
@@ -531,12 +531,14 @@ EOF
   # System font.
   install -Dm644 default/fonts/omarchy/omarchy.ttf "$pkgdir/usr/share/fonts/omarchy/omarchy.ttf"
 
-  # systemd system-sleep hook (lazy-unmounts gvfsd-fuse mounts before
-  # suspend/hibernate). The script also ships under /usr/share/omarchy/default
-  # via the default/** copy above; we additionally install it to the live
-  # systemd path so the hook fires.
+  # systemd system-sleep hooks (lazy-unmounts gvfsd-fuse mounts before
+  # suspend/hibernate, and records sleep drain telemetry). The scripts also
+  # ship under /usr/share/omarchy/default via the default/** copy above; we
+  # additionally install them to the live systemd path so the hooks fire.
   install -Dm755 default/systemd/system-sleep/unmount-fuse \
     "$pkgdir/usr/lib/systemd/system-sleep/unmount-fuse"
+  install -Dm755 default/systemd/system-sleep/omarchy-sleep-stats \
+    "$pkgdir/usr/lib/systemd/system-sleep/omarchy-sleep-stats"
 
   # Pacman platform guard: refuses packages tagged for another hardware
   # platform. It ships here, not in omarchy, so it is resident before the
