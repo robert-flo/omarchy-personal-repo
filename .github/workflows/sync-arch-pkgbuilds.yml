@@ -38,6 +38,9 @@ jobs:
             "ravn-webapps-arch:master:ravn-webapps"
             "ravn-home-niri-arch:main:ravn-home-niri"
             "kaku-herdr-arch:main:kaku-herdr"
+            "kaku-board-arch:main:kaku-board"
+            "openboard-arch:main:openboard"
+            "pj-domina-rf-git-setup-arch:master:git-setup"
           )
 
           changed=false
