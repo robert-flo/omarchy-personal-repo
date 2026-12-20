@@ -1,0 +1,54 @@
+# Maintainer: Roberto Flores <25asab015@ujmd.edu.sv>
+# FORK (robert-flo) de omacom/omaview: mismo visor con la tecla M para mover
+# una imagen a la carpeta configurada. [omarchy-personal] va antes de [omarchy]
+# en pacman.conf, así que este paquete sustituye al omaview oficial.
+
+pkgname=rf-omaview
+pkgver=0.1.2.rf1
+pkgrel=1
+pkgdesc='Picture viewer and media player (fork de omaview) con M para mover imágenes'
+arch=('x86_64' 'aarch64')
+url='https://github.com/robert-flo/rf-omaview'
+license=('MIT')
+depends=(
+  'ffmpeg'
+  'hicolor-icon-theme'
+  'qt6-base'
+  'qt6-declarative'
+  'qt6-imageformats'
+  'qt6-multimedia'
+  'qt6-multimedia-ffmpeg'
+  'qt6-svg'
+  'qt6-wayland'
+  'wayland'
+  'wl-clipboard'
+  'xdg-desktop-portal'
+)
+makedepends=(
+  'cmake'
+  'pkgconf'
+  'qt6-base'
+  'qt6-declarative'
+  'qt6-multimedia'
+  'qt6-svg'
+  'qt6-wayland'
+  'wayland-protocols'
+)
+provides=('omaview')
+conflicts=('omaview')
+options=('!debug' '!lto')
+
+_commit=5b03f8338ebe48b6b3cb8acef4e0706d4b1c1ab2
+source=("$pkgname-$pkgver.tar.gz::https://github.com/robert-flo/rf-omaview/archive/$_commit.tar.gz")
+sha256sums=('24a7aeed0b921969e386b1aacb7c365fdb09dc3907deec084f5368d8f6f9b75f')
+
+build() {
+  cmake -S "$srcdir/rf-omaview-$_commit" -B build \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/usr
+  cmake --build build -j"$(nproc)"
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+}
