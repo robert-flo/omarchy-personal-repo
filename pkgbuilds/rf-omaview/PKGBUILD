@@ -4,7 +4,7 @@
 # en pacman.conf, así que este paquete sustituye al omaview oficial.
 
 pkgname=rf-omaview
-pkgver=0.1.2.rf1
+pkgver=0.1.2.rf2
 pkgrel=1
 pkgdesc='Picture viewer and media player (fork de omaview) con M para mover imágenes'
 arch=('x86_64' 'aarch64')
@@ -38,9 +38,9 @@ provides=('omaview')
 conflicts=('omaview')
 options=('!debug' '!lto')
 
-_commit=5b03f8338ebe48b6b3cb8acef4e0706d4b1c1ab2
+_commit=88548e0dc066f4856eb2c0ad4361f9ecc4cb53f4
 source=("$pkgname-$pkgver.tar.gz::https://github.com/robert-flo/rf-omaview/archive/$_commit.tar.gz")
-sha256sums=('24a7aeed0b921969e386b1aacb7c365fdb09dc3907deec084f5368d8f6f9b75f')
+sha256sums=('1fde46bbff14104db6447cdfb7533855fd6333c1136f866c5efd31d760e988d3')
 
 build() {
   cmake -S "$srcdir/rf-omaview-$_commit" -B build \
