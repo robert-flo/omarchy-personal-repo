@@ -12,8 +12,8 @@
 pkgname='omarchy-settings'
 _tag=''
 _commit='d5ab31c8ad4f4f140e4fec756cb35b98affeb485'
-pkgver=4.6.1
-pkgrel=103
+pkgver=4.6.2
+pkgrel=99
 pkgdesc='Omarchy user defaults, /etc/skel content, fonts, plymouth theme, and support helpers'
 # Arch-specific because the shipped /etc tree is not the same on every
 # architecture for older sources: their zram and oomd drop-ins belong to the
@@ -247,6 +247,12 @@ package() {
   # migrations. Droppable once installs have run migration 1785095882.
   ln -sfn omarchy-migrate-notify.service "$pkgdir/usr/lib/systemd/user/omarchy-update-user-notify.service"
   install -Dm644 default/systemd/user/omarchy-tailscale-receive.service "$pkgdir/usr/lib/systemd/user/omarchy-tailscale-receive.service"
+  if [[ -f default/systemd/user/omarchy-tailscale-bridge@.service ]]; then
+    install -Dm644 default/systemd/user/omarchy-tailscale-bridge@.service "$pkgdir/usr/lib/systemd/user/omarchy-tailscale-bridge@.service"
+  fi
+  if [[ -f default/systemd/user/omarchy-tailscale-bridge-receive@.service ]]; then
+    install -Dm644 default/systemd/user/omarchy-tailscale-bridge-receive@.service "$pkgdir/usr/lib/systemd/user/omarchy-tailscale-bridge-receive@.service"
+  fi
   install -Dm644 default/systemd/user/omarchy-fcitx5.service "$pkgdir/usr/lib/systemd/user/omarchy-fcitx5.service"
   install -Dm644 default/systemd/user/omarchy-crash-watch.service "$pkgdir/usr/lib/systemd/user/omarchy-crash-watch.service"
   if [[ -f default/systemd/user/omarchy-browser-prewarm.service ]]; then
