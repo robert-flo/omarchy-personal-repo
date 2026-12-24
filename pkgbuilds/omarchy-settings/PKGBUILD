@@ -12,7 +12,7 @@
 pkgname='omarchy-settings'
 _tag=''
 _commit='d5ab31c8ad4f4f140e4fec756cb35b98affeb485'
-pkgver=4.6.2
+pkgver=4.6.3
 pkgrel=99
 pkgdesc='Omarchy user defaults, /etc/skel content, fonts, plymouth theme, and support helpers'
 # Arch-specific because the shipped /etc tree is not the same on every
